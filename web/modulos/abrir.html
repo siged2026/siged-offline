@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SIGED®</title>
+<script src="../js/config.js"></script></head>
+<body style="font:15px Lato,Arial,sans-serif;color:#1E4A63;padding:24px">Abriendo…
+<script>
+/* Abre un módulo con los datos de la escuela elegida (nombre, localidad, cursos). */
+(function () {
+  var id = new URLSearchParams(location.search).get("m");
+  var m = (self.SIGED_APP_MODULOS || []).filter(function (x) { return x.id === id; })[0];
+  var falla = function () { document.body.textContent = "No se pudo abrir el módulo. Volvé a Inicio y probá de nuevo con conexión."; };
+  if (!m) return falla();
+  var s = {};
+  try { s = JSON.parse(localStorage.getItem("sigedApp.sesion") || "{}") || {}; } catch (e) {}
+  var t = s.textos || {}, cursos = s.cursos || [];
+  var esc = function (v) { return String(v == null ? "" : v).replace(/[&<>"'\\]/g, ""); };
+  fetch(m.archivo).then(function (r) { if (!r.ok) throw 0; return r.text(); }).then(function (h) {
+    h = h.replace(/\{\{([A-Za-z]+)\}\}/g, function (todo, k) {
+      if (k === "sigedLogo") return "../img/siged-logo.png";
+      if (k === "cursosJson") return JSON.stringify(cursos).replace(/</g, "\\u003c");
+      if (k === "cursosOpciones") return cursos.map(function (c) { return "<option>" + esc(c) + "</option>"; }).join("");
+      return esc(t[k] || (k === "nombre" ? "SIGED" : ""));
+    });
+    document.open(); document.write(h); document.close();
+  }).catch(falla);
+})();
+</script></body></html>
