@@ -5,7 +5,7 @@
    desde la app en "Configuración" (queda guardada en el equipo).
 ============================================================= */
 self.SIGED_APP_CONFIG = {
-  API_URL: "",
+  API_URL: "https://script.google.com/macros/s/AKfycbx-5pvi1ciiMwoNgq_yeM5xkDL4aiiKVTph-JeTSV_tPaJ0ywWsHxqCK4hWq8MaUN1G/exec",
   VERSION: "2.1.0"
 };
 
@@ -67,3 +67,4 @@ self.SIGED_APP_MODULOS = [
   { id: "supAgenda", titulo: "Agendas del director/a", sub: "Actividades de Dirección", icono: "agenda",
     archivo: "supervision.html", modo: "modulo:agenda", roles: ["supervision"], grupo: "Supervisión" }
 ];
+
